@@ -1,4 +1,5 @@
 from src.data_loader import download_market_data, normalize_to_base_100
+from src.insights import generate_market_report
 from src.plotter import plot_performance_comparison
 from src.metrics import calculate_financial_metrics
 import pandas as pd
@@ -24,9 +25,14 @@ def run():
         normalized_data = normalize_to_base_100(raw_data)
         plot_performance_comparison(normalized_data, BENCHMARK)
 
-        # B. Reporte Financiero (La parte "CFA")
-        print("\n--- REPORTE DE RENDIMIENTO Y RIESGO ---")
+        # B. Reporte Financiero
+        print("\n--- TABLA DE MÉTRICAS ---")
         metrics_df = calculate_financial_metrics(raw_data, benchmark_col=BENCHMARK)
+        pd.options.display.float_format = '{:,.2%}'.format
+        print(metrics_df)
+
+        # C. EL TOQUE FINAL: Análisis Escrito
+        generate_market_report(metrics_df, BENCHMARK)
 
         # Formateo bonito para imprimir
         pd.options.display.float_format = '{:,.2%}'.format
